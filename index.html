@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10100f">
+<meta name="description" content="BARBER ELITE — barbearia clássica, estilo moderno. Conheça nossos serviços e agende seu horário.">
+<title>BARBER ELITE | Barbearia</title>
+<style>
+:root{--bg:#10100f;--panel:#191917;--gold:#c9a45c;--gold2:#efd49a;--white:#f7f3eb;--muted:#aaa69d;--line:#39352c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#10100feF;border-bottom:1px solid #ffffff12;backdrop-filter:blur(12px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:Georgia,serif;font-size:23px;letter-spacing:3px;font-weight:bold}.brand span{color:var(--gold)}
+nav{display:flex;gap:26px;color:#d7d0c3;font-size:13px}nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--white);padding:8px 11px;border-radius:5px}
+.hero{min-height:610px;display:grid;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#10100f 0%,#10100feF 40%,#10100f55 100%),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 48%,#c9a45c22,transparent 42%);pointer-events:none}
+.hero-inner{position:relative;padding:90px 0;max-width:650px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:bold}
+h1{font:clamp(48px,7vw,82px)/.98 Georgia,serif;letter-spacing:-2px;margin:22px 0}h1 em{color:var(--gold);font-style:normal}
+.lead{max-width:470px;color:#c2bdb3;font-size:16px;margin:22px 0 30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border:1px solid var(--gold);background:var(--gold);color:#17140e;font-weight:bold;letter-spacing:.5px;border-radius:2px;transition:.2s}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}.btn.outline{background:transparent;color:var(--gold);margin-left:9px}.btn.outline:hover{background:#c9a45c18}
+.section{padding:88px 0}.section-head{text-align:center;margin-bottom:42px}.section-head h2{font:clamp(34px,5vw,48px)/1.1 Georgia,serif;margin:10px 0}.section-head p{color:var(--muted);margin:0}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service{background:var(--panel);border:1px solid var(--line);padding:25px;position:relative;transition:.2s}
+.service:hover{border-color:var(--gold);transform:translateY(-4px)}
+.service .num{font:30px Georgia,serif;color:#75613c}.service h3{font:24px Georgia,serif;margin:10px 0 4px}.service p{color:var(--muted);font-size:13px;margin:0 0 20px;min-height:42px}.price{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;color:var(--gold2);font-weight:bold}.price small{color:var(--muted);font-weight:normal}
+.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:210px 210px;gap:12px}
+.photo{overflow:hidden;position:relative;background:#28251f}.photo:first-child{grid-row:span 2}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;filter:saturate(.75)}.photo:hover img{transform:scale(1.06)}
+.photo:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#0009)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.info-card{background:var(--panel);border:1px solid var(--line);padding:30px}
+.info-card h3{font:27px Georgia,serif;margin:0 0 20px;color:var(--gold2)}
+.info-line{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid #ffffff10;color:#d5d0c6}.info-line:last-child{border:0}.ico{color:var(--gold);width:22px;flex-shrink:0}
+.map-placeholder{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;background:linear-gradient(135deg,#29251d,#171715);border:1px solid var(--line)}
+.map-placeholder .pin{font-size:34px;color:var(--gold)}.map-placeholder p{color:var(--muted)}
+.cta{padding:58px 25px;text-align:center;background:linear-gradient(110deg,#2c2417,#171613);border:1px solid #6c5734}
+.cta h2{font:clamp(32px,5vw,46px) Georgia,serif;margin:0 0 10px}.cta p{color:#c4bcae;margin:0 0 22px}
+footer{padding:28px 0;border-top:1px solid var(--line);color:#8f8b83;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.whatsapp{position:fixed;right:22px;bottom:22px;z-index:20;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20bd65;color:white;font-size:27px;box-shadow:0 8px 25px #0008;transition:.2s}.whatsapp:hover{transform:scale(1.08)}
+@media(max-width:760px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#141412;padding:18px 22px;flex-direction:column;gap:14px;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.hero{min-height:560px;background-position:60% center}.hero-inner{padding:75px 0}.services{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.photo:first-child{grid-row:auto;grid-column:span 2}.info-grid{grid-template-columns:1fr}.section{padding:65px 0}.btn.outline{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#inicio">BARBER <span>ELITE</span></a>
+<nav id="nav"><a href="#inicio">INÍCIO</a><a href="#servicos">SERVIÇOS</a><a href="#galeria">GALERIA</a><a href="#contato">CONTATO</a></nav>
+<button class="menu" id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero" id="inicio"><div class="wrap"><div class="hero-inner">
+<div class="eyebrow">Tradição • Precisão • Estilo</div>
+<h1>Seu estilo.<br><em>Sua assinatura.</em></h1>
+<p class="lead">Mais do que um corte, uma experiência. Um espaço feito para quem valoriza cuidado, personalidade e um visual impecável.</p>
+<a class="btn" href="#contato">AGENDE SEU HORÁRIO <span>↗</span></a>
+<a class="btn outline" href="#servicos">VER SERVIÇOS</a>
+</div></div></section>
+<section class="section" id="servicos"><div class="wrap">
+<div class="section-head"><div class="eyebrow">O que fazemos</div><h2>Serviços em destaque</h2><p>Cuidados na medida certa para o seu estilo.</p></div>
+<div class="services">
+<article class="service"><div class="num">01</div><h3>Corte clássico</h3><p>Corte personalizado com acabamento preciso.</p><div class="price"><span>R$ 45,00</span><small>aprox. 40 min</small></div></article>
+<article class="service"><div class="num">02</div><h3>Barba</h3><p>Modelagem e finalização para um visual alinhado.</p><div class="price"><span>R$ 30,00</span><small>aprox. 25 min</small></div></article>
+<article class="service"><div class="num">03</div><h3>Corte + barba</h3><p>Combo completo para renovar o visual.</p><div class="price"><span>R$ 65,00</span><small>aprox. 60 min</small></div></article>
+</div><p style="text-align:center;color:#8f8b83;font-size:11px;margin-top:18px">* Valores ilustrativos para demonstração. Confirme os preços reais antes de publicar.</p>
+</div></section>
+<section class="section" id="galeria" style="background:#151513"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Nosso ambiente</div><h2>Detalhes que fazem a diferença</h2><p>Um espaço pensado para você.</p></div>
+<div class="gallery">
+<div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80" alt="Interior de barbearia"></div>
+<div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80" alt="Barbeiro trabalhando"></div>
+<div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80" alt="Ferramentas de barbearia"></div>
+<div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=700&q=80" alt="Cadeira de barbearia"></div>
+<div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1593702295094-aea8c8f2c5f4?auto=format&fit=crop&w=700&q=80" alt="Acabamento de cabelo"></div>
+</div></div></section>
+<section class="section" id="contato"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Estamos esperando por você</div><h2>Visite a BARBER ELITE</h2><p>Consulte os horários e fale com a nossa equipe.</p></div>
+<div class="info-grid">
+<div class="info-card"><h3>Informações</h3>
+<div class="info-line"><span class="ico">⌖</span><span><b>Endereço</b><br>Rua Exemplo, 123 — Centro<br>Sua cidade - SP</span></div>
+<div class="info-line"><span class="ico">◷</span><span><b>Horário de funcionamento</b><br>Terça a sábado: 09h às 19h<br>Domingo e segunda: fechado</span></div>
+<div class="info-line"><span class="ico">☎</span><span><b>Agendamentos</b><br>(11) 99999-9999</span></div>
+</div>
+<div class="map-placeholder"><div class="pin">⌖</div><h3 style="font:25px Georgia,serif;margin:10px 0">Encontre a barbearia</h3><p>Substitua este endereço de demonstração pelo endereço real do estabelecimento.</p><a class="btn outline" href="https://www.google.com/maps" target="_blank" rel="noopener">ABRIR MAPA ↗</a></div>
+</div></div></section>
+<section class="wrap" style="padding-bottom:75px"><div class="cta"><div class="eyebrow">Seu próximo visual começa aqui</div><h2>Pronto para renovar o estilo?</h2><p>Entre em contato e consulte a disponibilidade.</p><a class="btn" id="ctaWhats" href="#">FALAR PELO WHATSAPP ↗</a></div></section>
+</main>
+<footer><div class="wrap foot"><span class="brand" style="font-size:16px">BARBER <span>ELITE</span></span><span>© <span id="year"></span> BARBER ELITE. Projeto demonstrativo.</span><span>Estilo com personalidade.</span></div></footer>
+<a class="whatsapp" id="floatWhats" href="#" aria-label="Conversar pelo WhatsApp" title="WhatsApp">☏</a>
+<script>
+/* PERSONALIZE: troque pelo número real, com código do país e DDD, somente números. */
+const WHATSAPP_NUMBER = "5511999999999";
+const message = encodeURIComponent("Olá! Gostaria de consultar horários para agendar um serviço na BARBER ELITE.");
+const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+document.getElementById("ctaWhats").href = whatsappUrl;
+document.getElementById("floatWhats").href = whatsappUrl;
+document.getElementById("year").textContent = new Date().getFullYear();
+const menuButton=document.getElementById("menu"), nav=document.getElementById("nav");
+menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.textContent=open?"✕":"☰"});
+nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.textContent="☰"}));
+</script>
+</body></html>
